@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HyggeBandenDK Community</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a1a2e 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            padding: 20px;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            padding: 2rem;
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .logo {
+            margin-bottom: 3rem;
+            opacity: 0;
+            animation: fadeIn 1.5s forwards 0.5s;
+        }
+
+        .logo h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, #8a2be2, #9370db, #da70d6);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 3s linear infinite, glow 2s ease-in-out infinite alternate;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .logo p {
+            font-size: 1.2rem;
+            color: #b19cd9;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .discord-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 40px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            color: white;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            margin-top: 2rem;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            position: fixed;
+            bottom: 30px;
+            z-index: 100;
+            width: 300px;
+            animation: fadeUpIn 1.2s forwards 1s, rainbowBorder 3s linear infinite;
+            box-shadow: 0 0 15px rgba(138, 43, 226, 0.5),
+                        0 0 30px rgba(138, 43, 226, 0.3),
+                        0 0 60px rgba(138, 43, 226, 0.2);
+        }
+
+        .discord-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            animation: pulse 1.5s infinite, rainbowBorder 3s linear infinite;
+        }
+
+        .discord-btn:before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            z-index: -1;
+            background: linear-gradient(45deg, #ff0000, #ff9900, #ffff00, #00ff00, #00ffff, #0000ff, #9900ff, #ff00ff, #ff0000);
+            background-size: 400%;
+            border-radius: 50px;
+            animation: rainbow 3s linear infinite;
+        }
+
+        .discord-btn i {
+            margin-right: 12px;
+            font-size: 1.8rem;
+        }
+
+        .content {
+            margin-top: 2rem;
+            background: rgba(26, 26, 46, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUpIn 1s forwards 1.5s;
+        }
+
+        .content h2 {
+            color: #9370db;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        .content p {
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            color: #d8ccf0;
+        }
+
+        .features {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUpIn 1s forwards 2s;
+        }
+
+        .feature {
+            background: rgba(138, 43, 226, 0.1);
+            border-radius: 15px;
+            padding: 1.5rem;
+            width: 150px;
+            transition: transform 0.3s ease;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature i {
+            font-size: 2.5rem;
+            color: #9370db;
+            margin-bottom: 1rem;
+        }
+
+        .feature h3 {
+            font-size: 1rem;
+            color: #fff;
+        }
+
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            background: linear-gradient(45deg, #8a2be2, #9370db);
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeUpIn {
+            from { 
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 5px #8a2be2, 0 0 10px #8a2be2, 0 0 15px #8a2be2; }
+            to { text-shadow: 0 0 10px #8a2be2, 0 0 20px #8a2be2, 0 0 30px #8a2be2; }
+        }
+
+        @keyframes rainbow {
+            0% { background-position: 0% 50%; filter: hue-rotate(0deg); }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; filter: hue-rotate(360deg); }
+        }
+
+        @keyframes rainbowBorder {
+            0% { box-shadow: 0 0 15px rgba(255, 0, 0, 0.5), 0 0 30px rgba(255, 153, 0, 0.3), 0 0 60px rgba(255, 255, 0, 0.2); }
+            14% { box-shadow: 0 0 15px rgba(255, 153, 0, 0.5), 0 0 30px rgba(255, 255, 0, 0.3), 0 0 60px rgba(0, 255, 0, 0.2); }
+            28% { box-shadow: 0 0 15px rgba(255, 255, 0, 0.5), 0 0 30px rgba(0, 255, 0, 0.3), 0 0 60px rgba(0, 255, 255, 0.2); }
+            42% { box-shadow: 0 0 15px rgba(0, 255, 0, 0.5), 0 0 30px rgba(0, 255, 255, 0.3), 0 0 60px rgba(0, 0, 255, 0.2); }
+            57% { box-shadow: 0 0 15px rgba(0, 255, 255, 0.5), 0 0 30px rgba(0, 0, 255, 0.3), 0 0 60px rgba(153, 0, 255, 0.2); }
+            71% { box-shadow: 0 0 15px rgba(0, 0, 255, 0.5), 0 0 30px rgba(153, 0, 255, 0.3), 0 0 60px rgba(255, 0, 255, 0.2); }
+            85% { box-shadow: 0 0 15px rgba(153, 0, 255, 0.5), 0 0 30px rgba(255, 0, 255, 0.3), 0 0 60px rgba(255, 0, 0, 0.2); }
+            100% { box-shadow: 0 0 15px rgba(255, 0, 255, 0.5), 0 0 30px rgba(255, 0, 0, 0.3), 0 0 60px rgba(255, 153, 0, 0.2); }
+        }
+
+        @keyframes pulse {
+            0% { transform: translateY(-5px) scale(1.05); }
+            50% { transform: translateY(-5px) scale(1.1); }
+            100% { transform: translateY(-5px) scale(1.05); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+            100% { transform: translateY(0) rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .logo h1 {
+                font-size: 3rem;
+            }
+            
+            .logo p {
+                font-size: 1rem;
+                padding: 0 1rem;
+            }
+            
+            .discord-btn {
+                font-size: 1.2rem;
+                padding: 16px 32px;
+                width: 250px;
+            }
+            
+            .content {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <div class="logo">
+            <h1>HyggeBandenDK</h1>
+            <p>Velkommen til vores hyggelige fællesskab. Kom ind og vær med!</p>
+        </div>
+        
+        <div class="content">
+            <h2>Hygge Fællesskab</h2>
+            <p>HyggeBandenDK er et dansk fællesskab hvor vi hygger os med gaming, samtaler og sociale arrangementer.</p>
+            <p>Vi er en venlig gruppe som altid er åben for nye medlemmer der søger et hyggeligt sted at tilbringe tid.</p>
+        </div>
+        
+        <div class="features">
+            <div class="feature">
+                <i class="fas fa-gamepad"></i>
+                <h3>Gaming</h3>
+            </div>
+            <div class="feature">
+                <i class="fas fa-users"></i>
+                <h3>Fællesskab</h3>
+            </div>
+            <div class="feature">
+                <i class="fas fa-microphone"></i>
+                <h3>Voice Chat</h3>
+            </div>
+        </div>
+        
+        <a href="https://discord.gg/xpdMcV9Ckv" class="discord-btn">
+            <i class="fab fa-discord"></i> Join Discord
+        </a>
+    </div>
+
+    <script>
+        // Create floating particles
+        document.addEventListener('DOMContentLoaded', function() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random properties
+                const size = Math.random() * 20 + 5;
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                const delay = Math.random() * 10;
+                const duration = Math.random() * 10 + 15;
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${posX}vw`;
+                particle.style.top = `${posY}vh`;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.animationDuration = `${duration}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        });
+    </script>
+</body>
+</html>
